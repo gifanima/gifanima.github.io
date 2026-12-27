@@ -58,7 +58,7 @@
     cardWin?.classList.add('recommended');
     winBadge?.removeAttribute('hidden');
     if (detectedOsText) {
-      detectedOsText.innerHTML = 'Sistema detectado: <strong>Windows</strong> — recomendamos o executável portátil <code>gifanima.exe</code> (v2.5.3).';
+      detectedOsText.innerHTML = 'Sistema detectado: <strong>Windows</strong> — recomendamos o executável portátil <code>gifanima.exe</code> (v2.5.4).';
     }
   }
 
