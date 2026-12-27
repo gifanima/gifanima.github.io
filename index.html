@@ -4,29 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>gifanima — GIFs animados transparentes na tela</title>
-  <meta name="description" content="gifanima v2.5.4 — Aplicativo nativo, leve e de código aberto para manter GIFs animados transparentes na sua tela. Disponível para Windows e Linux." />
+  <meta name="description" content="gifanima v2.6.0 — Aplicativo nativo, leve e de código aberto para manter GIFs animados transparentes na sua tela. Disponível para Windows e Linux." />
   <meta name="theme-color" content="#090a10" />
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=2.5.4-r3" />
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=2.6.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2.5.4-r3" />
+  <link rel="stylesheet" href="styles.css?v=2.6.0" />
 </head>
 <body>
-  <!-- Ultra-light compositor-only moving sakura orbs (zero CSS blur filter) -->
+  <!-- Ultra-light compositor-only moving sakura orbs + drifting petal canvas -->
   <div class="orb-layer" aria-hidden="true">
     <div class="orb orb-main"></div>
     <div class="orb orb-rose"></div>
     <div class="orb orb-orchid"></div>
   </div>
+  <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
 
   <!-- Navbar -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#topo" class="brand">
-        <img src="assets/mascot.png?v=2.5.4-r3" alt="Logo gifanima" class="brand-logo" width="28" height="28" />
+        <img src="assets/mascot.png?v=2.6.0" alt="Logo gifanima" class="brand-logo" width="28" height="28" />
         <span class="brand-name">gifanima</span>
-        <span class="brand-version">v2.5.4</span>
+        <span class="brand-version">v2.6.0</span>
       </a>
 
       <nav class="nav-links" aria-label="Navegação principal">
@@ -91,7 +92,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
               <span>
                 <strong>Baixar Windows</strong>
-                <small>gifanima.exe · 1,14 MB</small>
+                <small>gifanima.exe · 1,40 MB</small>
               </span>
             </a>
 
@@ -99,7 +100,7 @@
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a4 4 0 0 0-4 4v2.5c-1.8 1.4-3 3.6-3 6 0 2 .6 3.7 1.6 5.1-.5.4-.6 1.1-.2 1.6.4.5 1.1.6 1.6.2.8-.6 1.7-.9 2.7-.9h2.6c1 0 1.9.3 2.7.9.5.4 1.2.3 1.6-.2.4-.5.3-1.2-.2-1.6 1-1.4 1.6-3.1 1.6-5.1 0-2.4-1.2-4.6-3-6V6a4 4 0 0 0-4-4Z"/><circle cx="10.5" cy="7.5" r=".7" fill="currentColor"/><circle cx="13.5" cy="7.5" r=".7" fill="currentColor"/></svg>
               <span>
                 <strong>Baixar Linux</strong>
-                <small>AppImage · 1,39 MB</small>
+                <small>AppImage · 1,56 MB</small>
               </span>
             </a>
           </div>
@@ -116,136 +117,61 @@
           </div>
         </div>
 
-        <!-- Fluid Interactive Desktop Preview -->
+        <!-- Minimalist Floating Interactive Canvas -->
         <div class="hero-visual hero-enter hero-enter-delay">
-          <div class="playground-card">
-            <div class="playground-topbar">
-              <div class="window-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="playground-title">
-                <span class="live-dot" aria-hidden="true"></span>
-                Prévia interativa
-              </span>
-              <span class="scale-pill" id="activeScaleBadge">100%</span>
-            </div>
+          <div class="pv-canvas" id="pvCanvas" aria-label="Prévia interativa do gifanima">
+            <div class="pv-glow" aria-hidden="true"></div>
+            <div class="pv-spotlight" aria-hidden="true"></div>
+            <div class="pv-grid-dots" aria-hidden="true"></div>
+            <div class="pv-ring" id="pvRing" aria-hidden="true"></div>
 
-            <div class="playground-stage" id="playgroundStage">
-              <div class="stage-ambient" aria-hidden="true"></div>
-
-              <div class="desktop-icons" aria-hidden="true">
-                <div class="desk-icon">
-                  <div class="desk-icon-box desk-icon-accent">G</div>
-                  <span>gifanima</span>
-                </div>
-                <div class="desk-icon">
-                  <div class="desk-icon-box"></div>
-                  <span>GIFs</span>
-                </div>
-              </div>
-
-              <div class="mock-app-window" id="mockWindow" aria-hidden="true">
-                <div class="mock-win-bar">
-                  <span></span><span></span><span></span>
-                  <div class="mock-win-title">notas.md</div>
-                </div>
-                <div class="mock-win-lines">
-                  <div class="line-pink" style="width: 52%"></div>
-                  <div style="width: 82%"></div>
-                  <div style="width: 44%"></div>
-                  <div style="width: 70%"></div>
-                </div>
-              </div>
-
-              <!-- Real animated transparent mascot GIF + interactive chibi sprites -->
-              <div class="pet-sprite" data-pet="0" data-name="Mascote gifanima" style="left: 16%; top: 34%;" title="Arraste, role o scroll ou clique com o botão direito">
-                <div class="pet-motion">
-                  <img src="assets/mascot.gif?v=2.5.4-r3" alt="Mascote animado gifanima" draggable="false" />
-                </div>
-                <span class="pet-tag">100%</span>
-              </div>
-
-              <div class="pet-sprite" data-pet="1" data-name="Chibi Peixe" style="left: 52%; top: 24%;" title="Arraste, role o scroll ou clique com o botão direito">
-                <div class="pet-motion">
-                  <img src="assets/chibi-2.png?v=2.5.4-r3" alt="Chibi deitado no peixe" draggable="false" />
-                </div>
-                <span class="pet-tag">105%</span>
-              </div>
-
-              <div class="pet-sprite" data-pet="2" data-name="Chibi Dragão" style="left: 60%; top: 56%; opacity: 0; pointer-events: none;" data-hidden="true" title="Arraste, role o scroll ou clique com o botão direito">
-                <div class="pet-motion">
-                  <img src="assets/chibi-1.png?v=2.5.4-r3" alt="Chibi dragão" draggable="false" />
-                </div>
-                <span class="pet-tag">100%</span>
-              </div>
-
-              <div class="pet-sprite" data-pet="3" data-name="Chibi Trevo" style="left: 34%; top: 14%; opacity: 0; pointer-events: none;" data-hidden="true" title="Arraste, role o scroll ou clique com o botão direito">
-                <div class="pet-motion">
-                  <img src="assets/chibi-3.png?v=2.5.4-r3" alt="Chibi trevo" draggable="false" />
-                </div>
-                <span class="pet-tag">95%</span>
-              </div>
-
-              <!-- Live interactive v2.5.4 minimalist right-click context panel -->
-              <div class="mini-panel" id="miniPanel" hidden role="menu" aria-label="Menu rápido do GIF">
-                <div class="mp-head">
-                  <span class="mp-dot" id="mpDot"></span>
-                  <span class="mp-title" id="mpTitle">Mascote gifanima</span>
-                  <button type="button" class="mp-pill" id="mpResetScale" title="Resetar tamanho para 100%">100%</button>
-                </div>
-                <div class="mp-sep"></div>
-                <div class="mp-dock">
-                  <button type="button" class="mp-tile" id="mpPause">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg>
-                    <span>Pausar</span>
-                  </button>
-                  <button type="button" class="mp-tile" id="mpLock">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>
-                    <span>Travar</span>
-                  </button>
-                  <button type="button" class="mp-tile active" id="mpTop">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 22 7 12 12 2 7 12 2"/><polyline points="2 14 12 19 22 14"/></svg>
-                    <span>Topo</span>
-                  </button>
-                  <button type="button" class="mp-tile" id="mpFlip">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"/><polygon points="8 7 3 12 8 17 8 7"/><polygon points="16 7 21 12 16 17 16 7"/></svg>
-                    <span>Espelhar</span>
-                  </button>
-                </div>
-                <div class="mp-sep"></div>
-                <label class="mp-slider-wrap">
-                  <div class="mp-slider-head"><span>Tamanho</span><strong id="mpScaleVal">100%</strong></div>
-                  <input type="range" min="45" max="175" value="100" id="mpScale" class="mp-range" />
-                </label>
-                <label class="mp-slider-wrap">
-                  <div class="mp-slider-head"><span>Opacidade</span><strong id="mpOpacityVal">100%</strong></div>
-                  <input type="range" min="20" max="100" value="100" id="mpOpacity" class="mp-range" />
-                </label>
-              </div>
-
-              <div class="desktop-taskbar" aria-hidden="true">
-                <div class="taskbar-left">
-                  <span class="taskbar-dot"></span>
-                  <span class="taskbar-app">
-                    <img src="assets/mascot.png?v=2.5.4-r3" alt="" width="12" height="12" />
-                  </span>
-                </div>
-                <span class="taskbar-mode" id="stageModeLabel">Acima de tudo</span>
-                <span class="taskbar-clock" id="stageClock">12:00</span>
+            <!-- Simulated subtle content card to show Desktop vs On Top layering -->
+            <div class="pv-sheet" id="pvSheet" aria-hidden="true">
+              <div class="pv-sheet-dot"></div>
+              <div class="pv-sheet-bars">
+                <span></span>
+                <span></span>
               </div>
             </div>
 
-            <div class="playground-controls">
-              <button type="button" class="chip-btn" id="btnAddPet">+ Pet</button>
-              <button type="button" class="chip-btn" id="btnOpenPanel">Mini painel</button>
-              <button type="button" class="chip-btn" id="btnPausePets">Pausar</button>
-              <button type="button" class="chip-btn" id="btnLockPets">Travar</button>
-              <button type="button" class="chip-btn" id="btnLayerMode">No topo</button>
-              <button type="button" class="chip-btn" id="btnCheckerToggle">Grade</button>
-              <button type="button" class="chip-btn chip-btn-ghost" id="btnResetPets">Resetar</button>
+            <!-- Two clean transparent characters with generous breathing room -->
+            <div class="pv-pet" data-pet="0" style="left: 16%; top: 28%;">
+              <div class="pv-bob">
+                <img src="assets/mascot.gif?v=2.6.0" alt="Mascote animado gifanima" draggable="false" />
+              </div>
+              <span class="pv-size">100%</span>
+            </div>
+
+            <div class="pv-pet" data-pet="1" style="left: 54%; top: 34%;">
+              <div class="pv-bob">
+                <img src="assets/chibi-2.png?v=2.6.0" alt="Personagem chibi transparente" draggable="false" />
+              </div>
+              <span class="pv-size">100%</span>
+            </div>
+
+            <!-- Quiet right-click popover -->
+            <div class="pv-menu" id="pvMenu" hidden role="menu" aria-label="Opções do personagem">
+              <div class="pv-menu-actions">
+                <button type="button" class="pv-menu-btn" id="pvMenuFlip">Espelhar</button>
+                <button type="button" class="pv-menu-btn" id="pvMenuCenter">Resetar</button>
+              </div>
+              <label class="pv-menu-scale">
+                <span>Tamanho <strong id="pvMenuScaleVal">100%</strong></span>
+                <input type="range" min="55" max="155" value="100" id="pvMenuScale" />
+              </label>
             </div>
           </div>
-          <p class="playground-hint">Arraste, role o scroll para tamanho ou clique com o <strong>botão direito</strong> em um personagem.</p>
+
+          <div class="pv-bar">
+            <div class="pv-segment" role="group" aria-label="Camada de exibição">
+              <button type="button" class="pv-seg active" id="pvModeTop" aria-pressed="true">No topo</button>
+              <button type="button" class="pv-seg" id="pvModeDesk" aria-pressed="false">Desktop</button>
+            </div>
+
+            <button type="button" class="pv-action" id="pvPauseBtn" aria-pressed="false">Pausar</button>
+            <button type="button" class="pv-action pv-action-ghost" id="pvResetBtn" title="Restaurar posição e tamanho">Resetar</button>
+          </div>
+          <p class="pv-hint">Arraste os personagens, use o scroll para tamanho ou clique com o botão direito.</p>
         </div>
       </div>
     </section>
@@ -254,11 +180,11 @@
     <section class="stats-strip" aria-label="Especificações">
       <div class="container stats-grid" data-reveal>
         <div class="stat-item">
-          <span class="stat-value">1,14 MB</span>
+          <span class="stat-value">1,40 MB</span>
           <span class="stat-label">Executável Windows</span>
         </div>
         <div class="stat-item">
-          <span class="stat-value">1,39 MB</span>
+          <span class="stat-value">1,56 MB</span>
           <span class="stat-label">AppImage Linux</span>
         </div>
         <div class="stat-item">
@@ -272,11 +198,11 @@
       </div>
     </section>
 
-    <!-- Real v2.5.4 Interface Showcase (ALL 5 screenshots preloaded & stacked for 0ms crossfade!) -->
+    <!-- Real Interface Showcase (ALL 5 screenshots preloaded & stacked for 0ms crossfade!) -->
     <section class="section" id="interface">
       <div class="container">
         <div class="section-header" data-reveal>
-          <span class="section-kicker">Launcher v2.5.4</span>
+          <span class="section-kicker">Launcher v2.6.0</span>
           <h2>Interface atual, rápida e sem ruído</h2>
           <p>Capturas reais da versão atual no Linux com orbe rosa em cache e tema escuro neutro.</p>
         </div>
@@ -313,11 +239,11 @@
             </div>
 
             <div class="showcase-image-wrap" id="showcaseStage">
-              <img src="assets/screen-natela.png?v=2.5.4-r3" alt="Tela Na Tela do gifanima v2.5.4" class="showcase-img active" data-tab="natela" decoding="async" fetchpriority="high" />
-              <img src="assets/screen-biblioteca.png?v=2.5.4-r3" alt="Tela Biblioteca Local do gifanima v2.5.4" class="showcase-img" data-tab="biblioteca" decoding="async" />
-              <img src="assets/screen-online.png?v=2.5.4-r3" alt="Tela Repositório Online do gifanima v2.5.4" class="showcase-img" data-tab="online" decoding="async" />
-              <img src="assets/screen-config.png?v=2.5.4-r3" alt="Tela Configurações do gifanima v2.5.4" class="showcase-img" data-tab="config" decoding="async" />
-              <img src="assets/screen-sobre.png?v=2.5.4-r3" alt="Tela Sobre do gifanima v2.5.4" class="showcase-img" data-tab="sobre" decoding="async" />
+              <img src="assets/screen-natela.png?v=2.6.0" alt="Tela Na Tela do gifanima" class="showcase-img active" data-tab="natela" decoding="async" fetchpriority="high" />
+              <img src="assets/screen-biblioteca.png?v=2.6.0" alt="Tela Biblioteca Local do gifanima" class="showcase-img" data-tab="biblioteca" decoding="async" />
+              <img src="assets/screen-online.png?v=2.6.0" alt="Tela Repositório Online do gifanima" class="showcase-img" data-tab="online" decoding="async" />
+              <img src="assets/screen-config.png?v=2.6.0" alt="Tela Configurações do gifanima" class="showcase-img" data-tab="config" decoding="async" />
+              <img src="assets/screen-sobre.png?v=2.6.0" alt="Tela Sobre do gifanima" class="showcase-img" data-tab="sobre" decoding="async" />
             </div>
 
             <div class="showcase-caption" id="showcaseCaption">
@@ -333,8 +259,8 @@
       <div class="container">
         <div class="section-header" data-reveal>
           <span class="section-kicker">Recursos</span>
-          <h2>Leve no fundo, completo quando você precisa</h2>
-          <p>Motor nativo pensado para consumir pouquíssima CPU e memória em ambos os sistemas.</p>
+          <h2>Rápido, leve e fácil de usar</h2>
+          <p>Pensado para consumir pouquíssima CPU e memória no Windows e no Linux.</p>
         </div>
 
         <div class="features-grid" data-reveal>
@@ -415,7 +341,7 @@
         <div class="section-header" data-reveal>
           <span class="section-kicker">Download</span>
           <h2>Escolha sua plataforma</h2>
-          <p id="detectedOsText">Versão atual: <strong>gifanima 2.5.4</strong> · gratuito, portátil e código aberto.</p>
+          <p id="detectedOsText">Versão atual: <strong>gifanima 2.6.0</strong> · gratuito, portátil e código aberto.</p>
         </div>
 
         <div class="download-grid" data-reveal>
@@ -426,21 +352,21 @@
                   <h3>Windows</h3>
                   <span class="recommended-badge" id="winRecBadge" hidden>Recomendado</span>
                 </div>
-                <p class="dl-specs">Windows 10 / 11 (x64) · 1,14 MB</p>
+                <p class="dl-specs">Windows 10 / 11 (x64) · 1,40 MB</p>
               </div>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" class="os-mark" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
             </div>
 
             <a href="downloads/gifanima.exe" download="gifanima.exe" class="btn btn-primary btn-block">
-              Baixar gifanima.exe (1,14 MB)
+              Baixar gifanima.exe (1,40 MB)
             </a>
 
             <div class="hash-box">
               <div class="hash-head">
-                <span>SHA-256 · 1.199.616 bytes</span>
-                <button type="button" class="copy-btn" data-copy="35FC5D35351290A101B1A791C5461AF623E25369E405C3B2146B4F8EB421B455">Copiar</button>
+                <span>SHA-256 · 1.467.392 bytes</span>
+                <button type="button" class="copy-btn" data-copy="E25A9D03AA7FF41A94A1917291B9550CBE91CCC6FEB1B6D106A6BEDAAF52E801">Copiar</button>
               </div>
-              <code>35FC5D35351290A101B1A791C5461AF623E25369E405C3B2146B4F8EB421B455</code>
+              <code>E25A9D03AA7FF41A94A1917291B9550CBE91CCC6FEB1B6D106A6BEDAAF52E801</code>
             </div>
 
             <div class="hash-box">
@@ -459,21 +385,21 @@
                   <h3>Linux</h3>
                   <span class="recommended-badge" id="linuxRecBadge" hidden>Recomendado</span>
                 </div>
-                <p class="dl-specs">x86_64 AppImage · 1,39 MB</p>
+                <p class="dl-specs">x86_64 AppImage · 1,56 MB</p>
               </div>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="os-mark" aria-hidden="true"><path d="M12 2a4 4 0 0 0-4 4v2.5c-1.8 1.4-3 3.6-3 6 0 2 .6 3.7 1.6 5.1-.5.4-.6 1.1-.2 1.6.4.5 1.1.6 1.6.2.8-.6 1.7-.9 2.7-.9h2.6c1 0 1.9.3 2.7.9.5.4 1.2.3 1.6-.2.4-.5.3-1.2-.2-1.6 1-1.4 1.6-3.1 1.6-5.1 0-2.4-1.2-4.6-3-6V6a4 4 0 0 0-4-4Z"/><circle cx="10.5" cy="7.5" r=".7" fill="currentColor"/><circle cx="13.5" cy="7.5" r=".7" fill="currentColor"/></svg>
             </div>
 
             <a href="downloads/gifanima-x86_64.AppImage" download="gifanima-x86_64.AppImage" class="btn btn-secondary btn-block">
-              Baixar AppImage (1,39 MB)
+              Baixar AppImage (1,56 MB)
             </a>
 
             <div class="hash-box">
               <div class="hash-head">
-                <span>SHA-256 · 1.452.536 bytes</span>
-                <button type="button" class="copy-btn" data-copy="209B60C8574937EB9208B30947AA171A2EE2AF526F1F6766CEA58A52EC51F7E6">Copiar</button>
+                <span>SHA-256 · 1.640.952 bytes</span>
+                <button type="button" class="copy-btn" data-copy="C6495CB7878170724B8E6CBD218CF6CA3930AC62913B685E8E7A4FAF0A30A0A7">Copiar</button>
               </div>
-              <code>209B60C8574937EB9208B30947AA171A2EE2AF526F1F6766CEA58A52EC51F7E6</code>
+              <code>C6495CB7878170724B8E6CBD218CF6CA3930AC62913B685E8E7A4FAF0A30A0A7</code>
             </div>
 
             <div class="hash-box">
@@ -542,10 +468,10 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/mascot.png?v=2.5.4-r3" alt="Logo gifanima" width="22" height="22" />
+        <img src="assets/mascot.png?v=2.6.0" alt="Logo gifanima" width="22" height="22" />
         <span>gifanima</span>
         <span class="footer-sep">·</span>
-        <span class="footer-ver">v2.5.4</span>
+        <span class="footer-ver">v2.6.0</span>
       </div>
 
       <div class="footer-links">
@@ -575,6 +501,6 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2.5.4-r3"></script>
+  <script src="app.js?v=2.6.0"></script>
 </body>
 </html>

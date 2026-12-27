@@ -76,7 +76,7 @@
     cardWin?.classList.add('recommended');
     winBadge?.removeAttribute('hidden');
     if (detectedOsText) {
-      detectedOsText.innerHTML = 'Sistema detectado: <strong>Windows</strong> — recomendamos o executável <code>gifanima.exe</code> (v2.5.4).';
+      detectedOsText.innerHTML = 'Sistema detectado: <strong>Windows</strong> — recomendamos o executável <code>gifanima.exe</code> (v2.6.0).';
     }
   }
 
@@ -96,279 +96,200 @@
     });
   });
 
-  // ===== Live clock =====
-  const stageClock = document.getElementById('stageClock');
-  function updateClock() {
-    if (!stageClock) return;
-    stageClock.textContent = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-  }
-  updateClock();
-  setInterval(updateClock, 30000);
+  // ===== Minimalist Floating Interactive Canvas =====
+  const canvas = document.getElementById('pvCanvas');
+  const pets = Array.from(document.querySelectorAll('.pv-pet'));
+  const modeTopBtn = document.getElementById('pvModeTop');
+  const modeDeskBtn = document.getElementById('pvModeDesk');
+  const pauseBtn = document.getElementById('pvPauseBtn');
+  const resetBtn = document.getElementById('pvResetBtn');
 
-  // ===== Fluid Interactive Desktop Preview + Live Right-Click Mini Panel =====
-  const stage = document.getElementById('playgroundStage');
-  const pets = Array.from(document.querySelectorAll('.pet-sprite'));
-  const activeScaleBadge = document.getElementById('activeScaleBadge');
-  const stageModeLabel = document.getElementById('stageModeLabel');
+  const menu = document.getElementById('pvMenu');
+  const menuFlip = document.getElementById('pvMenuFlip');
+  const menuCenter = document.getElementById('pvMenuCenter');
+  const menuScale = document.getElementById('pvMenuScale');
+  const menuScaleVal = document.getElementById('pvMenuScaleVal');
 
-  const btnAddPet = document.getElementById('btnAddPet');
-  const btnOpenPanel = document.getElementById('btnOpenPanel');
-  const btnPausePets = document.getElementById('btnPausePets');
-  const btnLockPets = document.getElementById('btnLockPets');
-  const btnLayerMode = document.getElementById('btnLayerMode');
-  const btnCheckerToggle = document.getElementById('btnCheckerToggle');
-  const btnResetPets = document.getElementById('btnResetPets');
-
-  const miniPanel = document.getElementById('miniPanel');
-  const mpDot = document.getElementById('mpDot');
-  const mpTitle = document.getElementById('mpTitle');
-  const mpResetScale = document.getElementById('mpResetScale');
-  const mpPause = document.getElementById('mpPause');
-  const mpLock = document.getElementById('mpLock');
-  const mpTop = document.getElementById('mpTop');
-  const mpFlip = document.getElementById('mpFlip');
-  const mpScale = document.getElementById('mpScale');
-  const mpScaleVal = document.getElementById('mpScaleVal');
-  const mpOpacity = document.getElementById('mpOpacity');
-  const mpOpacityVal = document.getElementById('mpOpacityVal');
-
-  const initialPets = [
-    { left: 16, top: 34, scale: 1.0, opacity: 1.0, flipped: false, visible: true },
-    { left: 52, top: 24, scale: 1.05, opacity: 1.0, flipped: false, visible: true },
-    { left: 60, top: 56, scale: 1.05, opacity: 1.0, flipped: false, visible: false },
-    { left: 34, top: 14, scale: 0.95, opacity: 1.0, flipped: false, visible: false },
+  const defaults = [
+    { left: 16, top: 28, scale: 1.0, flipped: false },
+    { left: 54, top: 34, scale: 1.0, flipped: false },
   ];
 
-  const state = {
-    locked: false,
+  const pv = {
     paused: false,
     desktopOnly: false,
-    checker: false,
     activeIdx: 0,
     drag: null,
-    pets: initialPets.map((p) => ({ ...p })),
+    sizeTimer: null,
+    pets: defaults.map((p) => ({ ...p })),
   };
 
-  function syncPanelUI() {
-    const p = state.pets[state.activeIdx];
-    const el = pets[state.activeIdx];
-    if (!p || !el) return;
-    const pct = `${Math.round(p.scale * 100)}%`;
-    const opPct = `${Math.round(p.opacity * 100)}%`;
-    if (activeScaleBadge) activeScaleBadge.textContent = pct;
-    if (mpTitle) mpTitle.textContent = el.dataset.name || 'GIF';
-    if (mpResetScale) mpResetScale.textContent = pct;
-    if (mpScale) mpScale.value = String(Math.round(p.scale * 100));
-    if (mpScaleVal) mpScaleVal.textContent = pct;
-    if (mpOpacity) mpOpacity.value = String(Math.round(p.opacity * 100));
-    if (mpOpacityVal) mpOpacityVal.textContent = opPct;
-
-    mpDot?.classList.toggle('paused', state.paused);
-    mpDot?.classList.toggle('locked', !state.paused && state.locked);
-    mpPause?.classList.toggle('active', state.paused);
-    if (mpPause) mpPause.querySelector('span').textContent = state.paused ? 'Tocar' : 'Pausar';
-    mpLock?.classList.toggle('active', state.locked);
-    if (mpLock) mpLock.querySelector('span').textContent = state.locked ? 'Travado' : 'Travar';
-    mpTop?.classList.toggle('active', !state.desktopOnly);
-    if (mpTop) mpTop.querySelector('span').textContent = state.desktopOnly ? 'Fundo' : 'Topo';
-    mpFlip?.classList.toggle('active', p.flipped);
-  }
-
-  function applyPet(idx) {
+  function applyPet(idx, showSize = false) {
     const el = pets[idx];
-    const p = state.pets[idx];
+    const p = pv.pets[idx];
     if (!el || !p) return;
-    p.scale = Math.max(0.45, Math.min(1.75, p.scale));
-    p.opacity = Math.max(0.20, Math.min(1.0, p.opacity));
+    p.scale = Math.max(0.55, Math.min(1.55, p.scale));
     el.style.transform = `scale(${p.scale.toFixed(2)})`;
-    el.style.opacity = p.visible ? String(p.opacity.toFixed(2)) : '0';
-    el.style.pointerEvents = p.visible ? 'auto' : 'none';
-    el.dataset.hidden = p.visible ? 'false' : 'true';
     el.classList.toggle('flipped', p.flipped);
-    const tag = el.querySelector('.pet-tag');
-    if (tag) tag.textContent = `${Math.round(p.scale * 100)}%`;
-    if (idx === state.activeIdx) syncPanelUI();
-  }
-
-  function selectPet(idx) {
-    state.activeIdx = idx;
-    pets.forEach((p, i) => p.classList.toggle('selected', i === idx));
-    syncPanelUI();
-  }
-
-  function openMiniPanelAt(clientX, clientY) {
-    if (!miniPanel || !stage) return;
-    const rect = stage.getBoundingClientRect();
-    miniPanel.removeAttribute('hidden');
-    const pw = miniPanel.offsetWidth || 210;
-    const ph = miniPanel.offsetHeight || 195;
-    let x = clientX !== null ? clientX - rect.left + 8 : rect.width - pw - 16;
-    let y = clientY !== null ? clientY - rect.top + 8 : rect.height - ph - 44;
-    x = Math.max(10, Math.min(rect.width - pw - 10, x));
-    y = Math.max(10, Math.min(rect.height - ph - 38, y));
-    miniPanel.style.left = `${x}px`;
-    miniPanel.style.top = `${y}px`;
-    btnOpenPanel?.classList.add('active');
-    syncPanelUI();
+    const badge = el.querySelector('.pv-size');
+    const pct = `${Math.round(p.scale * 100)}%`;
+    if (badge) badge.textContent = pct;
+    if (idx === pv.activeIdx) {
+      if (menuScale) menuScale.value = String(Math.round(p.scale * 100));
+      if (menuScaleVal) menuScaleVal.textContent = pct;
+    }
+    if (showSize) {
+      el.classList.add('show-size');
+      clearTimeout(pv.sizeTimer);
+      pv.sizeTimer = setTimeout(() => el.classList.remove('show-size'), 750);
+    }
   }
 
   function closeMiniPanel() {
-    miniPanel?.setAttribute('hidden', '');
-    btnOpenPanel?.classList.remove('active');
+    menu?.setAttribute('hidden', '');
   }
 
-  function setPaused(val) {
-    state.paused = val;
-    stage?.classList.toggle('paused', val);
-    btnPausePets?.classList.toggle('active', val);
-    if (btnPausePets) btnPausePets.textContent = val ? 'Tocar' : 'Pausar';
-    syncPanelUI();
+  function openMenu(idx, clientX, clientY) {
+    if (!menu || !canvas) return;
+    pv.activeIdx = idx;
+    const rect = canvas.getBoundingClientRect();
+    menu.removeAttribute('hidden');
+    const mw = menu.offsetWidth || 176;
+    const mh = menu.offsetHeight || 100;
+    const x = Math.max(12, Math.min(rect.width - mw - 12, clientX - rect.left + 8));
+    const y = Math.max(12, Math.min(rect.height - mh - 12, clientY - rect.top + 8));
+    menu.style.left = `${x}px`;
+    menu.style.top = `${y}px`;
+    applyPet(idx, false);
   }
 
-  function setLocked(val) {
-    state.locked = val;
-    stage?.classList.toggle('locked', val);
-    btnLockPets?.classList.toggle('active', val);
-    if (btnLockPets) btnLockPets.textContent = val ? 'Travado' : 'Travar';
-    syncPanelUI();
+  const pvRing = document.getElementById('pvRing');
+
+  function triggerPulse() {
+    if (!pvRing) return;
+    pvRing.classList.remove('pulse');
+    void pvRing.offsetWidth;
+    pvRing.classList.add('pulse');
   }
 
-  function setDesktopOnly(val) {
-    state.desktopOnly = val;
-    stage?.classList.toggle('desktop-only', val);
-    btnLayerMode?.classList.toggle('active', val);
-    if (btnLayerMode) btnLayerMode.textContent = val ? 'Desktop' : 'No topo';
-    if (stageModeLabel) stageModeLabel.textContent = val ? 'Apenas desktop' : 'Acima de tudo';
-    syncPanelUI();
+  function setMode(desktopOnly) {
+    if (pv.desktopOnly !== desktopOnly) triggerPulse();
+    pv.desktopOnly = desktopOnly;
+    canvas?.classList.toggle('desktop-only', desktopOnly);
+    modeTopBtn?.classList.toggle('active', !desktopOnly);
+    modeTopBtn?.setAttribute('aria-pressed', String(!desktopOnly));
+    modeDeskBtn?.classList.toggle('active', desktopOnly);
+    modeDeskBtn?.setAttribute('aria-pressed', String(desktopOnly));
+  }
+
+  canvas?.addEventListener('pointermove', (e) => {
+    const r = canvas.getBoundingClientRect();
+    const px = ((e.clientX - r.left) / Math.max(1, r.width)) * 100;
+    const py = ((e.clientY - r.top) / Math.max(1, r.height)) * 100;
+    canvas.style.setProperty('--mx', `${px.toFixed(1)}%`);
+    canvas.style.setProperty('--my', `${py.toFixed(1)}%`);
+  });
+
+  function setPaused(paused) {
+    pv.paused = paused;
+    canvas?.classList.toggle('paused', paused);
+    pauseBtn?.classList.toggle('active', paused);
+    pauseBtn?.setAttribute('aria-pressed', String(paused));
+    if (pauseBtn) pauseBtn.textContent = paused ? 'Tocar' : 'Pausar';
   }
 
   pets.forEach((pet, i) => {
-    applyPet(i);
+    applyPet(i, false);
 
     pet.addEventListener('pointerdown', (e) => {
       if (e.button === 2) return;
-      selectPet(i);
+      pv.activeIdx = i;
       closeMiniPanel();
-      if (state.locked) return;
       e.preventDefault();
       pet.setPointerCapture(e.pointerId);
       pet.classList.add('dragging');
-      const stageRect = stage.getBoundingClientRect();
+      const canvasRect = canvas.getBoundingClientRect();
       const petRect = pet.getBoundingClientRect();
-      state.drag = {
-        idx: i,
+      pv.drag = {
         pet,
         pointerId: e.pointerId,
         offsetX: e.clientX - petRect.left,
         offsetY: e.clientY - petRect.top,
-        stageRect,
+        canvasRect,
       };
     });
 
     pet.addEventListener('pointermove', (e) => {
-      if (!state.drag || state.drag.pet !== pet || state.drag.pointerId !== e.pointerId) return;
-      const { stageRect, offsetX, offsetY } = state.drag;
-      let x = e.clientX - stageRect.left - offsetX;
-      let y = e.clientY - stageRect.top - offsetY;
-      const maxX = stageRect.width - pet.offsetWidth;
-      const maxY = stageRect.height - pet.offsetHeight - 32;
-      x = Math.max(0, Math.min(maxX, x));
-      y = Math.max(0, Math.min(maxY, y));
-      pet.style.left = `${(x / stageRect.width) * 100}%`;
-      pet.style.top = `${(y / stageRect.height) * 100}%`;
+      if (!pv.drag || pv.drag.pet !== pet || pv.drag.pointerId !== e.pointerId) return;
+      const { canvasRect, offsetX, offsetY } = pv.drag;
+      let x = e.clientX - canvasRect.left - offsetX;
+      let y = e.clientY - canvasRect.top - offsetY;
+      x = Math.max(4, Math.min(canvasRect.width - pet.offsetWidth - 4, x));
+      y = Math.max(4, Math.min(canvasRect.height - pet.offsetHeight - 4, y));
+      pet.style.left = `${(x / canvasRect.width) * 100}%`;
+      pet.style.top = `${(y / canvasRect.height) * 100}%`;
     });
 
     const endDrag = () => {
-      if (state.drag && state.drag.pet === pet) {
+      if (pv.drag && pv.drag.pet === pet) {
         pet.classList.remove('dragging');
-        state.drag = null;
+        pv.drag = null;
       }
     };
     pet.addEventListener('pointerup', endDrag);
     pet.addEventListener('pointercancel', endDrag);
 
     pet.addEventListener('wheel', (e) => {
-      if (state.locked) return;
       e.preventDefault();
-      selectPet(i);
-      state.pets[i].scale += e.deltaY < 0 ? 0.08 : -0.08;
-      applyPet(i);
+      pv.activeIdx = i;
+      pv.pets[i].scale += e.deltaY < 0 ? 0.08 : -0.08;
+      applyPet(i, true);
     }, { passive: false });
 
     pet.addEventListener('contextmenu', (e) => {
       e.preventDefault();
-      selectPet(i);
-      openMiniPanelAt(e.clientX, e.clientY);
+      openMenu(i, e.clientX, e.clientY);
     });
   });
 
-  // Close mini panel when clicking empty stage area
-  stage?.addEventListener('pointerdown', (e) => {
-    if (!e.target.closest('.mini-panel') && !e.target.closest('.pet-sprite')) {
+  canvas?.addEventListener('pointerdown', (e) => {
+    if (!e.target.closest('.pv-menu') && !e.target.closest('.pv-pet')) {
       closeMiniPanel();
     }
   });
 
-  // Mini panel controls
-  mpPause?.addEventListener('click', () => setPaused(!state.paused));
-  mpLock?.addEventListener('click', () => setLocked(!state.locked));
-  mpTop?.addEventListener('click', () => setDesktopOnly(!state.desktopOnly));
-  mpFlip?.addEventListener('click', () => {
-    state.pets[state.activeIdx].flipped = !state.pets[state.activeIdx].flipped;
-    applyPet(state.activeIdx);
-  });
-  mpResetScale?.addEventListener('click', () => {
-    state.pets[state.activeIdx].scale = 1.0;
-    applyPet(state.activeIdx);
-  });
-  mpScale?.addEventListener('input', () => {
-    state.pets[state.activeIdx].scale = Number(mpScale.value) / 100;
-    applyPet(state.activeIdx);
-  });
-  mpOpacity?.addEventListener('input', () => {
-    state.pets[state.activeIdx].opacity = Number(mpOpacity.value) / 100;
-    applyPet(state.activeIdx);
+  menuFlip?.addEventListener('click', () => {
+    pv.pets[pv.activeIdx].flipped = !pv.pets[pv.activeIdx].flipped;
+    applyPet(pv.activeIdx, false);
   });
 
-  // Toolbar controls
-  btnAddPet?.addEventListener('click', () => {
-    const idx = state.pets.findIndex((p) => !p.visible);
-    if (idx !== -1) {
-      state.pets[idx].visible = true;
-      applyPet(idx);
-      selectPet(idx);
-      showToast(`${pets[idx].dataset.name} adicionado`);
-    } else {
-      showToast('Todos os pets da prévia já estão ativos');
-    }
-  });
-
-  btnOpenPanel?.addEventListener('click', () => {
-    if (miniPanel?.hasAttribute('hidden')) openMiniPanelAt(null, null);
-    else closeMiniPanel();
-  });
-
-  btnPausePets?.addEventListener('click', () => setPaused(!state.paused));
-  btnLockPets?.addEventListener('click', () => setLocked(!state.locked));
-  btnLayerMode?.addEventListener('click', () => setDesktopOnly(!state.desktopOnly));
-  btnCheckerToggle?.addEventListener('click', () => {
-    state.checker = !state.checker;
-    stage?.classList.toggle('checker', state.checker);
-    btnCheckerToggle.classList.toggle('active', state.checker);
-  });
-
-  btnResetPets?.addEventListener('click', () => {
-    initialPets.forEach((init, i) => {
-      state.pets[i] = { ...init };
-      pets[i].style.left = `${init.left}%`;
-      pets[i].style.top = `${init.top}%`;
-      applyPet(i);
-    });
+  menuCenter?.addEventListener('click', () => {
+    const d = defaults[pv.activeIdx];
+    pv.pets[pv.activeIdx] = { ...d };
+    pets[pv.activeIdx].style.left = `${d.left}%`;
+    pets[pv.activeIdx].style.top = `${d.top}%`;
+    applyPet(pv.activeIdx, false);
     closeMiniPanel();
+  });
+
+  menuScale?.addEventListener('input', () => {
+    pv.pets[pv.activeIdx].scale = Number(menuScale.value) / 100;
+    applyPet(pv.activeIdx, true);
+  });
+
+  modeTopBtn?.addEventListener('click', () => setMode(false));
+  modeDeskBtn?.addEventListener('click', () => setMode(true));
+  pauseBtn?.addEventListener('click', () => setPaused(!pv.paused));
+  resetBtn?.addEventListener('click', () => {
+    defaults.forEach((d, i) => {
+      pv.pets[i] = { ...d };
+      pets[i].style.left = `${d.left}%`;
+      pets[i].style.top = `${d.top}%`;
+      applyPet(i, false);
+    });
+    setMode(false);
     setPaused(false);
-    setLocked(false);
-    setDesktopOnly(false);
-    selectPet(0);
+    closeMiniPanel();
   });
 
   // ===== Instant Preloaded Screenshot Showcase (0ms delay, zero old-frame lag!) =====
@@ -453,4 +374,93 @@
       closeMiniPanel();
     }
   });
+
+  // ===== Subtle Drifting Sakura Petals & Sparkles Canvas =====
+  const fx = document.getElementById('fxCanvas');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fx && fx.getContext && !reducedMotion) {
+    const ctx = fx.getContext('2d');
+    let W = 0, H = 0, dpr = 1, rafId = 0;
+
+    function resizeFx() {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      fx.width = Math.floor(W * dpr);
+      fx.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeFx();
+    window.addEventListener('resize', resizeFx, { passive: true });
+
+    const petals = Array.from({ length: 18 }, (_, i) => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 3.5 + Math.random() * 5.0,
+      vx: -0.25 - Math.random() * 0.40,
+      vy: 0.35 + Math.random() * 0.55,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.022,
+      sway: Math.random() * Math.PI * 2,
+      alpha: 0.14 + Math.random() * 0.22,
+      pink: i % 3 !== 0,
+    }));
+
+    const sparks = Array.from({ length: 14 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 1.0 + Math.random() * 1.8,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.015 + Math.random() * 0.022,
+    }));
+
+    function drawFrame() {
+      if (document.hidden) { rafId = 0; return; }
+      ctx.clearRect(0, 0, W, H);
+
+      for (const p of petals) {
+        p.sway += 0.016;
+        p.x += p.vx + Math.sin(p.sway) * 0.25;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        if (p.y > H + 20 || p.x < -20) {
+          p.x = Math.random() * (W + 120);
+          p.y = -18 - Math.random() * 60;
+        }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.pink ? '#ff8ac4' : '#d2b4ff';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.52, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      for (const s of sparks) {
+        s.phase += s.speed;
+        const a = 0.06 + (Math.sin(s.phase) * 0.5 + 0.5) * 0.28;
+        ctx.save();
+        ctx.translate(s.x, s.y);
+        ctx.globalAlpha = a;
+        ctx.fillStyle = '#ffd2e8';
+        ctx.beginPath();
+        ctx.moveTo(0, -s.r * 2.4);
+        ctx.quadraticCurveTo(0, 0, s.r * 2.4, 0);
+        ctx.quadraticCurveTo(0, 0, 0, s.r * 2.4);
+        ctx.quadraticCurveTo(0, 0, -s.r * 2.4, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -s.r * 2.4);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      rafId = requestAnimationFrame(drawFrame);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !rafId) rafId = requestAnimationFrame(drawFrame);
+    });
+    rafId = requestAnimationFrame(drawFrame);
+  }
 })();
