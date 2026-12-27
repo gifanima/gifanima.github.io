@@ -1,4 +1,11 @@
 (() => {
+  // ===== Pause ambient orb animation when tab is hidden (0% background CPU) =====
+  const syncVisibility = () => {
+    document.body.classList.toggle('tab-hidden', document.hidden);
+  };
+  document.addEventListener('visibilitychange', syncVisibility);
+  syncVisibility();
+
   // ===== Mobile menu =====
   const navToggle = document.getElementById('navToggle');
   const mobileMenu = document.getElementById('mobileMenu');
@@ -29,10 +36,10 @@
     toastEl.textContent = message;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
   }
 
-  // ===== OS Detection (highlight Windows or Linux) =====
+  // ===== OS Detection =====
   const ua = (navigator.userAgent || '').toLowerCase();
   const isLinux = ua.includes('linux') && !ua.includes('android');
   const isWindows = ua.includes('win');
@@ -54,22 +61,28 @@
       heroWinBtn.classList.replace('btn-primary', 'btn-secondary');
       heroLinuxBtn.classList.replace('btn-secondary', 'btn-primary');
     }
+    const dlWinBtn = cardWin?.querySelector('.btn');
+    const dlLinuxBtn = cardLinux?.querySelector('.btn');
+    if (dlWinBtn && dlLinuxBtn) {
+      dlWinBtn.classList.replace('btn-primary', 'btn-secondary');
+      dlLinuxBtn.classList.replace('btn-secondary', 'btn-primary');
+    }
   } else if (isWindows) {
     cardWin?.classList.add('recommended');
     winBadge?.removeAttribute('hidden');
     if (detectedOsText) {
-      detectedOsText.innerHTML = 'Sistema detectado: <strong>Windows</strong> — recomendamos o executável portátil <code>gifanima.exe</code> (v2.5.4).';
+      detectedOsText.innerHTML = 'Sistema detectado: <strong>Windows</strong> — recomendamos o executável <code>gifanima.exe</code> (v2.5.4).';
     }
   }
 
-  // ===== Copy buttons (SHA-256 & Linux command) =====
+  // ===== Copy buttons =====
   document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const value = btn.getAttribute('data-copy') || '';
       try {
         await navigator.clipboard.writeText(value);
         const orig = btn.textContent;
-        btn.textContent = 'Copiado!';
+        btn.textContent = 'Copiado';
         showToast('Copiado para a área de transferência');
         setTimeout(() => { btn.textContent = orig; }, 1600);
       } catch {
@@ -78,7 +91,7 @@
     });
   });
 
-  // ===== Live clock in desktop preview =====
+  // ===== Clock in desktop preview =====
   const stageClock = document.getElementById('stageClock');
   function updateClock() {
     if (!stageClock) return;
@@ -144,7 +157,6 @@
   pets.forEach((pet, i) => {
     applyScale(pet, initialPets[i].scale);
 
-    // Drag with Pointer Events
     pet.addEventListener('pointerdown', (e) => {
       selectPet(pet);
       if (state.locked) return;
@@ -168,7 +180,7 @@
       let x = e.clientX - stageRect.left - offsetX;
       let y = e.clientY - stageRect.top - offsetY;
       const maxX = stageRect.width - pet.offsetWidth;
-      const maxY = stageRect.height - pet.offsetHeight - 36;
+      const maxY = stageRect.height - pet.offsetHeight - 32;
       x = Math.max(0, Math.min(maxX, x));
       y = Math.max(0, Math.min(maxY, y));
       pet.style.left = `${(x / stageRect.width) * 100}%`;
@@ -184,7 +196,6 @@
     pet.addEventListener('pointerup', endDrag);
     pet.addEventListener('pointercancel', endDrag);
 
-    // Resize with mouse wheel
     pet.addEventListener('wheel', (e) => {
       if (state.locked) return;
       e.preventDefault();
@@ -199,9 +210,9 @@
     if (hidden) {
       hidden.style.display = 'block';
       selectPet(hidden);
-      showToast(`${hidden.dataset.name} adicionado à tela`);
+      showToast(`${hidden.dataset.name} adicionado`);
     } else {
-      showToast('Todos os pets da prévia já estão na tela');
+      showToast('Todos os pets da prévia já estão ativos');
     }
   });
 
@@ -209,7 +220,7 @@
     state.paused = !state.paused;
     stage?.classList.toggle('paused', state.paused);
     btnPausePets.classList.toggle('active', state.paused);
-    btnPausePets.textContent = state.paused ? 'Retomar' : 'Pausar';
+    btnPausePets.textContent = state.paused ? 'Tocar' : 'Pausar';
   });
 
   btnLockPets?.addEventListener('click', () => {
@@ -225,7 +236,7 @@
     btnLayerMode.classList.toggle('active', state.desktopOnly);
     btnLayerMode.textContent = state.desktopOnly ? 'Desktop' : 'No topo';
     if (stageModeLabel) {
-      stageModeLabel.textContent = state.desktopOnly ? 'Modo: Apenas desktop' : 'Modo: Acima de tudo';
+      stageModeLabel.textContent = state.desktopOnly ? 'Apenas desktop' : 'Acima de tudo';
     }
   });
 
@@ -252,7 +263,7 @@
     if (btnPausePets) btnPausePets.textContent = 'Pausar';
     if (btnLockPets) btnLockPets.textContent = 'Travar';
     if (btnLayerMode) btnLayerMode.textContent = 'No topo';
-    if (stageModeLabel) stageModeLabel.textContent = 'Modo: Acima de tudo';
+    if (stageModeLabel) stageModeLabel.textContent = 'Acima de tudo';
     selectPet(pets[0]);
   });
 
@@ -261,32 +272,32 @@
     natela: {
       title: 'gifanima — Na Tela',
       src: 'assets/screen-natela.png',
-      alt: 'Tela Na Tela do gifanima mostrando um chibi ativo na área de trabalho',
-      caption: '<strong>GIFs na Tela:</strong> alterne entre modo desktop ou sobreposto, use ações globais (<em>Pausar todos</em>, <em>Ocultar todos</em>, <em>Centralizar</em>, <em>Limpar</em>) e ajuste cada animação individualmente.',
+      alt: 'Tela Na Tela do gifanima',
+      caption: '<strong>GIFs na Tela:</strong> alterne entre modo desktop ou sobreposto, pause, oculte ou ajuste cada animação individualmente.',
     },
     biblioteca: {
-      title: 'gifanima — Biblioteca Local',
+      title: 'gifanima — Biblioteca',
       src: 'assets/screen-biblioteca.png',
-      alt: 'Tela Biblioteca Local do gifanima com três GIFs salvos',
-      caption: '<strong>Biblioteca Local:</strong> seus GIFs salvos ficam organizados em grade com prévia transparente. Importe arquivos do PC, abra a pasta ou adicione à tela com 1 clique.',
+      alt: 'Tela Biblioteca Local do gifanima',
+      caption: '<strong>Biblioteca Local:</strong> seus GIFs salvos em grade com prévia transparente. Importe do PC ou adicione à tela com um clique.',
     },
     online: {
-      title: 'gifanima — Repositório Online',
+      title: 'gifanima — Online',
       src: 'assets/screen-online.png',
-      alt: 'Tela Repositório Online do gifanima com busca e tags rápidas',
-      caption: '<strong>Repositório Online:</strong> busque em 6 fontes por personagem ou tag (<em>Chibi Transparente</em>, <em>Miku</em>, <em>Frieren</em>, <em>Naruto</em> e mais) e envie direto para a tela ou biblioteca.',
+      alt: 'Tela Repositório Online do gifanima',
+      caption: '<strong>Repositório Online:</strong> pesquise em 6 fontes por personagem ou tag e envie direto para a tela ou biblioteca.',
     },
     config: {
       title: 'gifanima — Configurações',
       src: 'assets/screen-config.png',
-      alt: 'Tela de Configurações do gifanima com preferências de bandeja, Win+D e inicialização',
-      caption: '<strong>Configurações:</strong> tudo salvo automaticamente em <code>%APPDATA%\\gifanima\\config.json</code> — bandeja do sistema, sobrepor janelas (seguro no Win+D), travar novos GIFs, scroll e início automático.',
+      alt: 'Tela de Configurações do gifanima',
+      caption: '<strong>Configurações:</strong> bandeja do sistema, sobrepor janelas (seguro no Win+D), trava automática, scroll e início junto ao sistema.',
     },
     sobre: {
       title: 'gifanima — Sobre',
       src: 'assets/screen-sobre.png',
-      alt: 'Tela Sobre do gifanima 2.4.0 com o mascote e lista de fontes',
-      caption: '<strong>Sobre:</strong> executável nativo ultra-leve <code>Win32 + GDI + WinHTTP</code> (zero DLLs extras) com suporte integrado a Safebooru, Danbooru SFW, nekos.best, OtakuGIFs, Kawaii.red e LofiBot.',
+      alt: 'Tela Sobre do gifanima',
+      caption: '<strong>Sobre:</strong> arquitetura nativa leve com suporte a Safebooru, Danbooru SFW, nekos.best, OtakuGIFs, Kawaii.red e LofiBot.',
     },
   };
 
@@ -316,7 +327,7 @@
           if (showcaseTitle) showcaseTitle.textContent = data.title;
           if (showcaseCaption) showcaseCaption.innerHTML = data.caption;
           showcaseImg.classList.remove('fade');
-        }, 160);
+        }, 150);
       }
     });
   });
