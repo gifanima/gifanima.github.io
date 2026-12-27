@@ -4,26 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>gifanima — GIFs animados transparentes na tela</title>
-  <meta name="description" content="gifanima v2.5.4 — Aplicativo nativo, leve e de código aberto para colocar GIFs animados transparentes na sua tela. Disponível para Windows e Linux." />
-  <meta name="theme-color" content="#08090e" />
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <meta name="description" content="gifanima v2.5.4 — Aplicativo nativo, leve e de código aberto para manter GIFs animados transparentes na sua tela. Disponível para Windows e Linux." />
+  <meta name="theme-color" content="#090a10" />
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=2.5.4-r3" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2.5.4-r3" />
 </head>
 <body>
-  <!-- Ultra-light compositor-only moving pink orb (zero blur filter) -->
+  <!-- Ultra-light compositor-only moving sakura orbs (zero CSS blur filter) -->
   <div class="orb-layer" aria-hidden="true">
     <div class="orb orb-main"></div>
-    <div class="orb orb-soft"></div>
+    <div class="orb orb-rose"></div>
+    <div class="orb orb-orchid"></div>
   </div>
 
   <!-- Navbar -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#topo" class="brand">
-        <img src="assets/mascot.png" alt="Logo gifanima" class="brand-logo" width="28" height="28" />
+        <img src="assets/mascot.png?v=2.5.4-r3" alt="Logo gifanima" class="brand-logo" width="28" height="28" />
         <span class="brand-name">gifanima</span>
         <span class="brand-version">v2.5.4</span>
       </a>
@@ -33,7 +34,7 @@
         <a href="#recursos">Recursos</a>
         <a href="#fontes">Fontes</a>
         <a href="#download">Download</a>
-        <a href="#instalacao">Instalação</a>
+        <a href="#instalacao">Guia</a>
       </nav>
 
       <div class="nav-actions">
@@ -42,7 +43,7 @@
           target="_blank"
           rel="noopener noreferrer"
           class="icon-link"
-          title="Ver código-fonte e releases no GitHub"
+          title="Código-fonte e Releases no GitHub"
           aria-label="Repositório gifanima no GitHub"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -61,7 +62,7 @@
       <a href="#recursos">Recursos</a>
       <a href="#fontes">Fontes</a>
       <a href="#download">Download</a>
-      <a href="#instalacao">Instalação</a>
+      <a href="#instalacao">Guia</a>
       <a href="https://github.com/gifanima/gifanima" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </header>
@@ -70,23 +71,26 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="hero-eyebrow">Windows &amp; Linux · Código aberto</p>
+        <div class="hero-copy hero-enter">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Windows &amp; Linux · Código aberto</span>
+          </div>
 
           <h1>
             GIFs transparentes<br />
-            <span class="headline-muted">direto na sua tela.</span>
+            <span class="text-sakura">direto na sua tela.</span>
           </h1>
 
           <p class="hero-subtitle">
-            Um aplicativo nativo e silencioso para manter chibis e animações sem fundo flutuando no desktop ou acima de qualquer janela.
+            Um aplicativo nativo e silencioso para manter chibis e animações sem fundo flutuando no desktop ou acima de qualquer janela — com 6 fontes online e mini painel rápido.
           </p>
 
           <div class="hero-cta">
             <a href="downloads/gifanima.exe" download="gifanima.exe" class="btn btn-primary btn-lg" id="heroWinBtn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
               <span>
-                <strong>Windows</strong>
+                <strong>Baixar Windows</strong>
                 <small>gifanima.exe · 1,14 MB</small>
               </span>
             </a>
@@ -94,7 +98,7 @@
             <a href="downloads/gifanima-x86_64.AppImage" download="gifanima-x86_64.AppImage" class="btn btn-secondary btn-lg" id="heroLinuxBtn">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a4 4 0 0 0-4 4v2.5c-1.8 1.4-3 3.6-3 6 0 2 .6 3.7 1.6 5.1-.5.4-.6 1.1-.2 1.6.4.5 1.1.6 1.6.2.8-.6 1.7-.9 2.7-.9h2.6c1 0 1.9.3 2.7.9.5.4 1.2.3 1.6-.2.4-.5.3-1.2-.2-1.6 1-1.4 1.6-3.1 1.6-5.1 0-2.4-1.2-4.6-3-6V6a4 4 0 0 0-4-4Z"/><circle cx="10.5" cy="7.5" r=".7" fill="currentColor"/><circle cx="13.5" cy="7.5" r=".7" fill="currentColor"/></svg>
               <span>
-                <strong>Linux</strong>
+                <strong>Baixar Linux</strong>
                 <small>AppImage · 1,39 MB</small>
               </span>
             </a>
@@ -105,25 +109,30 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
               </svg>
-              Baixar pelas Releases no GitHub
+              Releases no GitHub
             </a>
             <span class="dot-sep" aria-hidden="true">·</span>
             <a href="https://github.com/gifanima/gifanima" target="_blank" rel="noopener noreferrer" class="text-link">Código-fonte ↗</a>
           </div>
         </div>
 
-        <!-- Minimal Interactive Preview -->
-        <div class="hero-visual">
+        <!-- Fluid Interactive Desktop Preview -->
+        <div class="hero-visual hero-enter hero-enter-delay">
           <div class="playground-card">
             <div class="playground-topbar">
               <div class="window-dots" aria-hidden="true">
                 <span></span><span></span><span></span>
               </div>
-              <span class="playground-title">Prévia da área de trabalho</span>
+              <span class="playground-title">
+                <span class="live-dot" aria-hidden="true"></span>
+                Prévia interativa
+              </span>
               <span class="scale-pill" id="activeScaleBadge">100%</span>
             </div>
 
             <div class="playground-stage" id="playgroundStage">
+              <div class="stage-ambient" aria-hidden="true"></div>
+
               <div class="desktop-icons" aria-hidden="true">
                 <div class="desk-icon">
                   <div class="desk-icon-box desk-icon-accent">G</div>
@@ -141,38 +150,84 @@
                   <div class="mock-win-title">notas.md</div>
                 </div>
                 <div class="mock-win-lines">
-                  <div style="width: 54%"></div>
+                  <div class="line-pink" style="width: 52%"></div>
                   <div style="width: 82%"></div>
-                  <div style="width: 42%"></div>
-                  <div style="width: 68%"></div>
+                  <div style="width: 44%"></div>
+                  <div style="width: 70%"></div>
                 </div>
               </div>
 
-              <div class="pet-sprite" data-pet="0" data-name="Chibi Dragão" style="left: 52%; top: 22%;" title="Arraste ou role o scroll para redimensionar">
-                <img src="assets/chibi-1.png" alt="Chibi animado arrastável" draggable="false" />
+              <!-- Real animated transparent mascot GIF + interactive chibi sprites -->
+              <div class="pet-sprite" data-pet="0" data-name="Mascote gifanima" style="left: 16%; top: 34%;" title="Arraste, role o scroll ou clique com o botão direito">
+                <div class="pet-motion">
+                  <img src="assets/mascot.gif?v=2.5.4-r3" alt="Mascote animado gifanima" draggable="false" />
+                </div>
                 <span class="pet-tag">100%</span>
               </div>
 
-              <div class="pet-sprite" data-pet="1" data-name="Mascote gifanima" style="left: 20%; top: 44%;" title="Arraste ou role o scroll para redimensionar">
-                <img src="assets/mascot.png" alt="Mascote gifanima arrastável" draggable="false" />
-                <span class="pet-tag">92%</span>
-              </div>
-
-              <div class="pet-sprite" data-pet="2" data-name="Chibi Peixe" style="left: 62%; top: 60%; display: none;" title="Arraste ou role o scroll para redimensionar">
-                <img src="assets/chibi-2.png" alt="Chibi deitado no peixe" draggable="false" />
+              <div class="pet-sprite" data-pet="1" data-name="Chibi Peixe" style="left: 52%; top: 24%;" title="Arraste, role o scroll ou clique com o botão direito">
+                <div class="pet-motion">
+                  <img src="assets/chibi-2.png?v=2.5.4-r3" alt="Chibi deitado no peixe" draggable="false" />
+                </div>
                 <span class="pet-tag">105%</span>
               </div>
 
-              <div class="pet-sprite" data-pet="3" data-name="Chibi Trevo" style="left: 34%; top: 18%; display: none;" title="Arraste ou role o scroll para redimensionar">
-                <img src="assets/chibi-3.png" alt="Chibi com trevo" draggable="false" />
+              <div class="pet-sprite" data-pet="2" data-name="Chibi Dragão" style="left: 60%; top: 56%; opacity: 0; pointer-events: none;" data-hidden="true" title="Arraste, role o scroll ou clique com o botão direito">
+                <div class="pet-motion">
+                  <img src="assets/chibi-1.png?v=2.5.4-r3" alt="Chibi dragão" draggable="false" />
+                </div>
+                <span class="pet-tag">100%</span>
+              </div>
+
+              <div class="pet-sprite" data-pet="3" data-name="Chibi Trevo" style="left: 34%; top: 14%; opacity: 0; pointer-events: none;" data-hidden="true" title="Arraste, role o scroll ou clique com o botão direito">
+                <div class="pet-motion">
+                  <img src="assets/chibi-3.png?v=2.5.4-r3" alt="Chibi trevo" draggable="false" />
+                </div>
                 <span class="pet-tag">95%</span>
+              </div>
+
+              <!-- Live interactive v2.5.4 minimalist right-click context panel -->
+              <div class="mini-panel" id="miniPanel" hidden role="menu" aria-label="Menu rápido do GIF">
+                <div class="mp-head">
+                  <span class="mp-dot" id="mpDot"></span>
+                  <span class="mp-title" id="mpTitle">Mascote gifanima</span>
+                  <button type="button" class="mp-pill" id="mpResetScale" title="Resetar tamanho para 100%">100%</button>
+                </div>
+                <div class="mp-sep"></div>
+                <div class="mp-dock">
+                  <button type="button" class="mp-tile" id="mpPause">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg>
+                    <span>Pausar</span>
+                  </button>
+                  <button type="button" class="mp-tile" id="mpLock">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>
+                    <span>Travar</span>
+                  </button>
+                  <button type="button" class="mp-tile active" id="mpTop">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 22 7 12 12 2 7 12 2"/><polyline points="2 14 12 19 22 14"/></svg>
+                    <span>Topo</span>
+                  </button>
+                  <button type="button" class="mp-tile" id="mpFlip">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"/><polygon points="8 7 3 12 8 17 8 7"/><polygon points="16 7 21 12 16 17 16 7"/></svg>
+                    <span>Espelhar</span>
+                  </button>
+                </div>
+                <div class="mp-sep"></div>
+                <label class="mp-slider-wrap">
+                  <div class="mp-slider-head"><span>Tamanho</span><strong id="mpScaleVal">100%</strong></div>
+                  <input type="range" min="45" max="175" value="100" id="mpScale" class="mp-range" />
+                </label>
+                <label class="mp-slider-wrap">
+                  <div class="mp-slider-head"><span>Opacidade</span><strong id="mpOpacityVal">100%</strong></div>
+                  <input type="range" min="20" max="100" value="100" id="mpOpacity" class="mp-range" />
+                </label>
               </div>
 
               <div class="desktop-taskbar" aria-hidden="true">
                 <div class="taskbar-left">
                   <span class="taskbar-dot"></span>
-                  <span class="taskbar-app active">
-                    <img src="assets/mascot.png" alt="" width="12" height="12" />
+                  <span class="taskbar-app">
+                    <img src="assets/mascot.png?v=2.5.4-r3" alt="" width="12" height="12" />
                   </span>
                 </div>
                 <span class="taskbar-mode" id="stageModeLabel">Acima de tudo</span>
@@ -182,6 +237,7 @@
 
             <div class="playground-controls">
               <button type="button" class="chip-btn" id="btnAddPet">+ Pet</button>
+              <button type="button" class="chip-btn" id="btnOpenPanel">Mini painel</button>
               <button type="button" class="chip-btn" id="btnPausePets">Pausar</button>
               <button type="button" class="chip-btn" id="btnLockPets">Travar</button>
               <button type="button" class="chip-btn" id="btnLayerMode">No topo</button>
@@ -189,14 +245,14 @@
               <button type="button" class="chip-btn chip-btn-ghost" id="btnResetPets">Resetar</button>
             </div>
           </div>
-          <p class="playground-hint">Arraste os personagens ou role o scroll sobre eles para ajustar o tamanho.</p>
+          <p class="playground-hint">Arraste, role o scroll para tamanho ou clique com o <strong>botão direito</strong> em um personagem.</p>
         </div>
       </div>
     </section>
 
-    <!-- Quiet Metrics Row -->
+    <!-- Metrics Strip -->
     <section class="stats-strip" aria-label="Especificações">
-      <div class="container stats-grid">
+      <div class="container stats-grid" data-reveal>
         <div class="stat-item">
           <span class="stat-value">1,14 MB</span>
           <span class="stat-label">Executável Windows</span>
@@ -211,20 +267,21 @@
         </div>
         <div class="stat-item">
           <span class="stat-value">6 fontes</span>
-          <span class="stat-label">Catálogo integrado</span>
+          <span class="stat-label">Catálogo online integrado</span>
         </div>
       </div>
     </section>
 
-    <!-- Interface Showcase -->
+    <!-- Real v2.5.4 Interface Showcase (ALL 5 screenshots preloaded & stacked for 0ms crossfade!) -->
     <section class="section" id="interface">
       <div class="container">
-        <div class="section-header">
-          <h2>Interface direta ao ponto</h2>
-          <p>Capturas reais do aplicativo. Clique em uma aba para inspecionar cada seção.</p>
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">Launcher v2.5.4</span>
+          <h2>Interface atual, rápida e sem ruído</h2>
+          <p>Capturas reais da versão atual no Linux com orbe rosa em cache e tema escuro neutro.</p>
         </div>
 
-        <div class="showcase">
+        <div class="showcase" data-reveal>
           <div class="showcase-tabs" role="tablist" aria-label="Abas do gifanima">
             <button type="button" class="showcase-tab active" role="tab" aria-selected="true" data-tab="natela">
               <span class="tab-label">Na Tela</span>
@@ -240,11 +297,11 @@
             </button>
             <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-tab="config">
               <span class="tab-label">Configurações</span>
-              <span class="tab-desc">Bandeja, Win+D e inicialização</span>
+              <span class="tab-desc">Bandeja, sobreposição e início</span>
             </button>
             <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-tab="sobre">
               <span class="tab-label">Sobre</span>
-              <span class="tab-desc">Detalhes e fontes suportadas</span>
+              <span class="tab-desc">Versão, motor e fontes</span>
             </button>
           </div>
 
@@ -255,61 +312,78 @@
               <button type="button" class="zoom-btn" id="zoomBtn" title="Ampliar imagem">Ampliar</button>
             </div>
 
-            <div class="showcase-image-wrap">
-              <img src="assets/screen-natela.png" alt="Tela principal do gifanima" id="showcaseImg" class="showcase-img" />
+            <div class="showcase-image-wrap" id="showcaseStage">
+              <img src="assets/screen-natela.png?v=2.5.4-r3" alt="Tela Na Tela do gifanima v2.5.4" class="showcase-img active" data-tab="natela" decoding="async" fetchpriority="high" />
+              <img src="assets/screen-biblioteca.png?v=2.5.4-r3" alt="Tela Biblioteca Local do gifanima v2.5.4" class="showcase-img" data-tab="biblioteca" decoding="async" />
+              <img src="assets/screen-online.png?v=2.5.4-r3" alt="Tela Repositório Online do gifanima v2.5.4" class="showcase-img" data-tab="online" decoding="async" />
+              <img src="assets/screen-config.png?v=2.5.4-r3" alt="Tela Configurações do gifanima v2.5.4" class="showcase-img" data-tab="config" decoding="async" />
+              <img src="assets/screen-sobre.png?v=2.5.4-r3" alt="Tela Sobre do gifanima v2.5.4" class="showcase-img" data-tab="sobre" decoding="async" />
             </div>
 
             <div class="showcase-caption" id="showcaseCaption">
-              <strong>GIFs na Tela:</strong> alterne entre modo desktop ou sobreposto, pause, oculte ou ajuste cada animação individualmente.
+              <strong>GIFs na Tela:</strong> pause, oculte, centralize ou ajuste o tamanho de cada animação ativa em tempo real.
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Features Grid (clean hairline grid) -->
+    <!-- Features -->
     <section class="section" id="recursos">
       <div class="container">
-        <div class="section-header">
-          <h2>Feito para ficar leve no fundo</h2>
-          <p>Sem Chromium, sem instalador pesado e com controle rápido direto no clique direito.</p>
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">Recursos</span>
+          <h2>Leve no fundo, completo quando você precisa</h2>
+          <p>Motor nativo pensado para consumir pouquíssima CPU e memória em ambos os sistemas.</p>
         </div>
 
-        <div class="features-grid">
+        <div class="features-grid" data-reveal>
           <article class="feature-card">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <div class="feature-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
             <h3>Camadas &amp; transparência</h3>
-            <p>Deixe apenas na área de trabalho ou acima de todas as janelas — protegido contra sumir ao usar <code>Win+D</code>.</p>
+            <p>Exiba apenas na área de trabalho ou acima de todas as janelas — protegido contra sumir ao usar <code>Win+D</code>.</p>
           </article>
 
           <article class="feature-card">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg>
-            <h3>Painel minimalista</h3>
-            <p>Clique com o botão direito em qualquer GIF para pausar, travar, espelhar, mudar velocidade, opacidade ou substituir.</p>
+            <div class="feature-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="8" y1="9" x2="16" y2="9"/><circle cx="11" cy="15" r="2"/><line x1="13" y1="15" x2="16" y2="15"/><line x1="8" y1="15" x2="9" y2="15"/></svg>
+            </div>
+            <h3>Mini painel minimalista</h3>
+            <p>Botão direito em qualquer GIF abre o card vetorial com pausa, trava, topo/fundo, espelho, velocidade e opacidade.</p>
           </article>
 
           <article class="feature-card">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <div class="feature-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
             <h3>Trava contra cliques</h3>
-            <p>Trave um GIF no lugar para continuar trabalhando e clicando através dele sem movê-lo por acidente.</p>
+            <p>Trave um GIF no lugar para continuar trabalhando e clicando normalmente sem movê-lo por acidente.</p>
           </article>
 
           <article class="feature-card">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <div class="feature-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
             <h3>Biblioteca local</h3>
-            <p>Importe seus próprios <code>.gif</code>, salve favoritos encontrados online e abra a pasta com um clique.</p>
+            <p>Importe seus próprios <code>.gif</code> ou APNGs animados, filtre imagens estáticas automaticamente e salve favoritos.</p>
           </article>
 
           <article class="feature-card">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <div class="feature-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </div>
             <h3>Bandeja &amp; início automático</h3>
-            <p>Feche a janela mantendo os GIFs ativos na bandeja e restaure suas posições automaticamente ao ligar o PC.</p>
+            <p>Feche a janela mantendo os GIFs ativos na bandeja e restaure as mesmas posições ao ligar o computador.</p>
           </article>
 
           <article class="feature-card">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            <h3>Nativo e código aberto</h3>
-            <p>C/Wayland/GTK4 no Linux e Win32/GDI+/WinHTTP no Windows. Todo o código está público no GitHub.</p>
+            <div class="feature-ico">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Código aberto no GitHub</h3>
+            <p>C/Wayland/GTK4 no Linux e Win32/GDI+/WinHTTP no Windows. Código e builds públicos para inspecionar e baixar.</p>
           </article>
         </div>
       </div>
@@ -318,18 +392,19 @@
     <!-- Sources -->
     <section class="section" id="fontes">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">Catálogo</span>
           <h2>6 fontes online integradas</h2>
-          <p>Busque por personagem, tag ou estilo direto dentro do aplicativo.</p>
+          <p>Busque por personagem, anime ou tag direto no launcher e adicione em um clique.</p>
         </div>
 
-        <div class="sources-grid">
-          <div class="source-card"><strong>Safebooru</strong><span>GIFs transparentes e personagens</span></div>
-          <div class="source-card"><strong>Danbooru SFW</strong><span>Ilustrações animadas</span></div>
-          <div class="source-card"><strong>nekos.best</strong><span>Reações e animações anime</span></div>
-          <div class="source-card"><strong>OtakuGIFs</strong><span>Danças e cenas curtas</span></div>
-          <div class="source-card"><strong>Kawaii.red</strong><span>Expressões e chibis</span></div>
-          <div class="source-card"><strong>LofiBot</strong><span>Coleção temática leve</span></div>
+        <div class="sources-grid" data-reveal>
+          <div class="source-card"><span class="src-idx">01</span><div><strong>Safebooru</strong><span>GIFs transparentes e personagens</span></div></div>
+          <div class="source-card"><span class="src-idx">02</span><div><strong>Danbooru SFW</strong><span>Ilustrações animadas</span></div></div>
+          <div class="source-card"><span class="src-idx">03</span><div><strong>nekos.best</strong><span>Reações e animações anime</span></div></div>
+          <div class="source-card"><span class="src-idx">04</span><div><strong>OtakuGIFs</strong><span>Danças e cenas curtas</span></div></div>
+          <div class="source-card"><span class="src-idx">05</span><div><strong>Kawaii.red</strong><span>Expressões e chibis</span></div></div>
+          <div class="source-card"><span class="src-idx">06</span><div><strong>LofiBot</strong><span>Coleção temática leve</span></div></div>
         </div>
       </div>
     </section>
@@ -337,12 +412,13 @@
     <!-- Download -->
     <section class="section" id="download">
       <div class="container">
-        <div class="section-header">
-          <h2>Download</h2>
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">Download</span>
+          <h2>Escolha sua plataforma</h2>
           <p id="detectedOsText">Versão atual: <strong>gifanima 2.5.4</strong> · gratuito, portátil e código aberto.</p>
         </div>
 
-        <div class="download-grid">
+        <div class="download-grid" data-reveal>
           <article class="dl-card" id="cardWindows">
             <div class="dl-card-head">
               <div>
@@ -352,11 +428,11 @@
                 </div>
                 <p class="dl-specs">Windows 10 / 11 (x64) · 1,14 MB</p>
               </div>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="os-mark" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" class="os-mark" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
             </div>
 
             <a href="downloads/gifanima.exe" download="gifanima.exe" class="btn btn-primary btn-block">
-              Baixar gifanima.exe
+              Baixar gifanima.exe (1,14 MB)
             </a>
 
             <div class="hash-box">
@@ -385,11 +461,11 @@
                 </div>
                 <p class="dl-specs">x86_64 AppImage · 1,39 MB</p>
               </div>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="os-mark" aria-hidden="true"><path d="M12 2a4 4 0 0 0-4 4v2.5c-1.8 1.4-3 3.6-3 6 0 2 .6 3.7 1.6 5.1-.5.4-.6 1.1-.2 1.6.4.5 1.1.6 1.6.2.8-.6 1.7-.9 2.7-.9h2.6c1 0 1.9.3 2.7.9.5.4 1.2.3 1.6-.2.4-.5.3-1.2-.2-1.6 1-1.4 1.6-3.1 1.6-5.1 0-2.4-1.2-4.6-3-6V6a4 4 0 0 0-4-4Z"/><circle cx="10.5" cy="7.5" r=".7" fill="currentColor"/><circle cx="13.5" cy="7.5" r=".7" fill="currentColor"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="os-mark" aria-hidden="true"><path d="M12 2a4 4 0 0 0-4 4v2.5c-1.8 1.4-3 3.6-3 6 0 2 .6 3.7 1.6 5.1-.5.4-.6 1.1-.2 1.6.4.5 1.1.6 1.6.2.8-.6 1.7-.9 2.7-.9h2.6c1 0 1.9.3 2.7.9.5.4 1.2.3 1.6-.2.4-.5.3-1.2-.2-1.6 1-1.4 1.6-3.1 1.6-5.1 0-2.4-1.2-4.6-3-6V6a4 4 0 0 0-4-4Z"/><circle cx="10.5" cy="7.5" r=".7" fill="currentColor"/><circle cx="13.5" cy="7.5" r=".7" fill="currentColor"/></svg>
             </div>
 
             <a href="downloads/gifanima-x86_64.AppImage" download="gifanima-x86_64.AppImage" class="btn btn-secondary btn-block">
-              Baixar AppImage
+              Baixar AppImage (1,39 MB)
             </a>
 
             <div class="hash-box">
@@ -410,15 +486,14 @@
           </article>
         </div>
 
-        <!-- Alternative download via GitHub -->
-        <div class="github-bar">
+        <div class="github-bar" data-reveal>
           <div class="github-bar-left">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
             </svg>
             <div>
               <strong>Prefere baixar pelo GitHub?</strong>
-              <span>O código-fonte e todas as versões estão abertos em <code>gifanima/gifanima</code>.</span>
+              <span>Todas as versões e o código-fonte aberto estão em <code>gifanima/gifanima</code>.</span>
             </div>
           </div>
           <div class="github-bar-actions">
@@ -429,14 +504,15 @@
       </div>
     </section>
 
-    <!-- Installation & FAQ -->
+    <!-- FAQ -->
     <section class="section" id="instalacao">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
+          <span class="section-kicker">Guia rápido</span>
           <h2>Instalação e dúvidas</h2>
         </div>
 
-        <div class="faq-list">
+        <div class="faq-list" data-reveal>
           <details class="faq-item" open>
             <summary>Como executar no Windows?</summary>
             <p>Baixe <code>gifanima.exe</code>, coloque em uma pasta fixa (ex.: <code>Documentos\gifanima</code>) e abra com duplo clique. Se o SmartScreen avisar por ser um app independente, clique em <strong>Mais informações</strong> → <strong>Executar assim mesmo</strong>.</p>
@@ -451,22 +527,22 @@
           </details>
           <details class="faq-item">
             <summary>Como ajusto tamanho, opacidade ou travo um GIF?</summary>
-            <p>Use o <strong>botão direito</strong> sobre qualquer GIF para abrir o mini painel flutuante com pausa, trava, modo topo/fundo, espelho, tamanho, opacidade e velocidade. Você também pode arrastar e rolar o scroll.</p>
+            <p>Use o <strong>botão direito</strong> sobre qualquer GIF para abrir o mini painel flutuante com pausa, trava, modo topo/fundo, espelho, tamanho, opacidade e velocidade. Também funciona arrastando e usando o scroll do mouse.</p>
           </details>
           <details class="faq-item">
             <summary>Onde ficam minhas configurações e como encerro o app?</summary>
-            <p>No Windows, em <code>%APPDATA%\gifanima\config.json</code>. Como o ícone permanece na bandeja do sistema ao fechar a janela, use <strong>Encerrar app</strong> no launcher ou pelo menu da bandeja para sair por completo.</p>
+            <p>No Windows, em <code>%APPDATA%\gifanima\config.json</code>. Como o app permanece na bandeja ao fechar a janela, use <strong>Encerrar app</strong> no launcher ou pelo menu da bandeja para sair por completo.</p>
           </details>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Minimal Footer -->
+  <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/mascot.png" alt="Logo gifanima" width="22" height="22" />
+        <img src="assets/mascot.png?v=2.5.4-r3" alt="Logo gifanima" width="22" height="22" />
         <span>gifanima</span>
         <span class="footer-sep">·</span>
         <span class="footer-ver">v2.5.4</span>
@@ -478,7 +554,7 @@
         <a href="#download">Download</a>
         <a href="https://github.com/gifanima/gifanima/releases" target="_blank" rel="noopener noreferrer">Releases</a>
         <a href="https://github.com/gifanima/gifanima" target="_blank" rel="noopener noreferrer" class="footer-gh" aria-label="GitHub gifanima">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
           </svg>
           GitHub
@@ -488,10 +564,10 @@
   </footer>
 
   <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Captura de tela ampliada">
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Captura ampliada">
     <div class="lightbox-backdrop" id="lightboxCloseBg"></div>
     <div class="lightbox-content">
-      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fechar visualização">&times;</button>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fechar">&times;</button>
       <img src="" alt="Captura ampliada do gifanima" id="lightboxImg" />
     </div>
   </div>
@@ -499,6 +575,6 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2.5.4-r3"></script>
 </body>
 </html>
