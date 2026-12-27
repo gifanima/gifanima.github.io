@@ -111,8 +111,8 @@
   const menuScaleVal = document.getElementById('pvMenuScaleVal');
 
   const defaults = [
-    { left: 16, top: 28, scale: 1.0, flipped: false },
-    { left: 54, top: 34, scale: 1.0, flipped: false },
+    { left: 14, top: 28, scale: 1.0, flipped: false },
+    { left: 56, top: 26, scale: 1.0, flipped: false },
   ];
 
   const pv = {
@@ -190,8 +190,33 @@
     canvas.style.setProperty('--my', `${py.toFixed(1)}%`);
   });
 
+  function capturePetFrame(pet) {
+    const img = pet.querySelector('img');
+    const freeze = pet.querySelector('.pv-freeze');
+    if (!img || !freeze || !freeze.getContext) return;
+    if (!img.complete || img.naturalWidth === 0) {
+      img.addEventListener('load', () => {
+        if (pv.paused) capturePetFrame(pet);
+      }, { once: true });
+      return;
+    }
+    const w = img.naturalWidth;
+    const h = img.naturalHeight;
+    if (freeze.width !== w || freeze.height !== h) {
+      freeze.width = w;
+      freeze.height = h;
+    }
+    const ctx = freeze.getContext('2d');
+    if (!ctx) return;
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+  }
+
   function setPaused(paused) {
     pv.paused = paused;
+    if (paused) {
+      pets.forEach(capturePetFrame);
+    }
     canvas?.classList.toggle('paused', paused);
     pauseBtn?.classList.toggle('active', paused);
     pauseBtn?.setAttribute('aria-pressed', String(paused));

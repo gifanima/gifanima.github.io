@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2.6.0" />
+  <link rel="stylesheet" href="styles.css?v=2.6.1" />
 </head>
 <body>
   <!-- Ultra-light compositor-only moving sakura orbs + drifting petal canvas -->
@@ -135,16 +135,18 @@
             </div>
 
             <!-- Two clean transparent characters with generous breathing room -->
-            <div class="pv-pet" data-pet="0" style="left: 16%; top: 28%;">
+            <div class="pv-pet" data-pet="0" style="left: 14%; top: 28%;">
               <div class="pv-bob">
-                <img src="assets/mascot.gif?v=2.6.0" alt="Mascote animado gifanima" draggable="false" />
+                <img src="assets/preview-chibi-1.gif?v=2.6.1" alt="Chibi animado de cabelo branco dando joinha" draggable="false" />
+                <canvas class="pv-freeze" aria-hidden="true"></canvas>
               </div>
               <span class="pv-size">100%</span>
             </div>
 
-            <div class="pv-pet" data-pet="1" style="left: 54%; top: 34%;">
+            <div class="pv-pet" data-pet="1" style="left: 56%; top: 26%;">
               <div class="pv-bob">
-                <img src="assets/chibi-2.png?v=2.6.0" alt="Personagem chibi transparente" draggable="false" />
+                <img src="assets/preview-chibi-2.gif?v=2.6.1" alt="Chibi pixel-art animado da Hatsune Miku" draggable="false" />
+                <canvas class="pv-freeze" aria-hidden="true"></canvas>
               </div>
               <span class="pv-size">100%</span>
             </div>
@@ -501,6 +503,6 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2.6.0"></script>
+  <script src="app.js?v=2.6.1"></script>
 </body>
 </html>
