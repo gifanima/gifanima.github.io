@@ -1,6 +1,6 @@
 # gifanima — Site oficial
 
-Site de distribuição do **gifanima v2.8.1** (GIFs animados transparentes na tela) para **Windows** e **Linux**.
+Site de distribuição do **gifanima v2.8.2** (GIFs animados transparentes na tela) para **Windows** e **Linux**.
 
 ## Estrutura
 
