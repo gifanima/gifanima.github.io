@@ -76,7 +76,7 @@
     cardWin?.classList.add('recommended');
     winBadge?.removeAttribute('hidden');
     if (detectedOsText) {
-      detectedOsText.innerHTML = 'Sistema detectado: <strong>Windows</strong> — recomendamos o executável <code>gifanima.exe</code> (v2.7.0).';
+      detectedOsText.innerHTML = 'Sistema detectado: <strong>Windows</strong> — recomendamos o executável <code>gifanima.exe</code> (v2.8.0).';
     }
   }
 
@@ -329,7 +329,7 @@
     },
     online: {
       title: 'gifanima — Repositório Online',
-      caption: '<strong>Repositório Online:</strong> busque em 6 fontes por personagem ou categoria (Chibi, Miku, Naruto, Frieren e mais).',
+      caption: '<strong>Repositório Online:</strong> busque em 8 fontes por personagem ou categoria (Chibi, Miku, Naruto, Frieren e mais).',
     },
     config: {
       title: 'gifanima — Configurações',
@@ -337,7 +337,7 @@
     },
     sobre: {
       title: 'gifanima — Sobre',
-      caption: '<strong>Sobre:</strong> motor nativo ultra-leve com foco em GIFs animados transparentes e 6 fontes integradas.',
+      caption: '<strong>Sobre:</strong> motor nativo ultra-leve com foco em GIFs animados transparentes e 8 fontes integradas.',
     },
   };
 
